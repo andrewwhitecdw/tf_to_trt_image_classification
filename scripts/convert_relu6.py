@@ -30,12 +30,12 @@ def makeRelu6(output_name, input_name, const6_name='const6'):
     graph_def.node[-1].name = output_name
 
     # remove unused nodes
-    for node in graph_def.node:
-        if node.name == input_name:
-            graph_def.node.remove(node)
-    for node in graph_def.node:
-        if node.name == const6_name:
-            graph_def.node.remove(node)
+    # Avoid mutating the list while iterating.
+    nodes_to_keep = [node for node in graph_def.node
+                     if node.name not in (input_name, const6_name)]
+    del graph_def.node[:]
+    graph_def.node.extend(nodes_to_keep)
+
     for node in graph_def.node:
         if node.op == '_Neg':
             node.op = 'Neg'
@@ -52,14 +52,18 @@ def convertRelu6(graph_def, const6_name='const6'):
     if not has_const6:
         const6_graph_def = makeConst6(const6_name=const6_name)
         graph_def.node.extend(const6_graph_def.node)
-        
+    
+    # Replace Relu6 nodes without mutating the list during iteration.
+    new_nodes = []
     for node in graph_def.node:
         if node.op == 'Relu6':
-            input_name = node.input[0]
-            output_name = node.name
-            relu6_graph_def = makeRelu6(output_name, input_name, const6_name=const6_name)
-            graph_def.node.remove(node)
-            graph_def.node.extend(relu6_graph_def.node)
+            relu6_graph_def = makeRelu6(node.name, node.input[0],
+                                        const6_name=const6_name)
+            new_nodes.extend(relu6_graph_def.node)
+        else:
+            new_nodes.append(node)
+    del graph_def.node[:]
+    graph_def.node.extend(new_nodes)
             
     return graph_def
 
