@@ -166,9 +166,9 @@ int main(int argc, char *argv[])
   cout << endl;
 
   /* clean up */
-  runtime->destroy();
-  engine->destroy();
   context->destroy();
+  engine->destroy();
+  runtime->destroy();
   free(inputDataHost);
   free(outputDataHost);
   cudaFree(inputDataDevice);
