@@ -331,14 +331,6 @@ void test(const TestConfig &testConfig)
   outfile.open(testConfig.statsPath, ios_base::app);
   outfile << "\n" << testConfig.planPath 
     << " " << avgTime;
-    // << " " << maxCategoryIndex
-    // << " " << testConfig.InputWidth() 
-    // << " " << testConfig.InputHeight()
-    // << " " << testConfig.MaxBatchSize() 
-    // << " " << testConfig.WorkspaceSize() 
-    // << " " << testConfig.dataType 
-    // << " " << testConfig.NumRuns() 
-    // << " " << testConfig.UseMappedMemory();
   outfile.close();
 
   cudaFree(inputDevice);
