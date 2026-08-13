@@ -9,5 +9,8 @@ include_directories(${CMAKE_SOURCE_DIR})
 set(CUDA_NVCC_FLAGS --std=c++11)
 set(CMAKE_CXX_STANDARD 11)
 
+enable_testing()
+
 add_subdirectory(examples)
 add_subdirectory(src)
+add_subdirectory(src/test)
