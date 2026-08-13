@@ -27,10 +27,10 @@ class Logger : public ILogger
 
 int toInteger(string value)
 {
-  int valueInteger;
-  stringstream ss;
-  ss << value;
-  ss >> valueInteger;
+  size_t pos = 0;
+  int valueInteger = stoi(value, &pos);
+  if (pos != value.size())
+    throw runtime_error("Invalid integer argument: " + value);
   return valueInteger;
 }
 
