@@ -53,13 +53,18 @@ def convertRelu6(graph_def, const6_name='const6'):
         const6_graph_def = makeConst6(const6_name=const6_name)
         graph_def.node.extend(const6_graph_def.node)
         
+    new_nodes = []
     for node in graph_def.node:
         if node.op == 'Relu6':
             input_name = node.input[0]
             output_name = node.name
             relu6_graph_def = makeRelu6(output_name, input_name, const6_name=const6_name)
-            graph_def.node.remove(node)
-            graph_def.node.extend(relu6_graph_def.node)
+            new_nodes.extend(relu6_graph_def.node)
+        else:
+            new_nodes.append(node)
+
+    del graph_def.node[:]
+    graph_def.node.extend(new_nodes)
             
     return graph_def
 
