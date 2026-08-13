@@ -260,9 +260,12 @@ void test(const TestConfig &testConfig)
       plan.size(), nullptr);
   IExecutionContext *context = engine->createExecutionContext();
 
-  int inputBindingIndex, outputBindingIndex;
-  inputBindingIndex = engine->getBindingIndex(testConfig.inputNodeName.c_str());
-  outputBindingIndex = engine->getBindingIndex(testConfig.outputNodeName.c_str());
+  int inputBindingIndex = engine->getBindingIndex(testConfig.inputNodeName.c_str());
+  int outputBindingIndex = engine->getBindingIndex(testConfig.outputNodeName.c_str());
+  if (inputBindingIndex < 0 || outputBindingIndex < 0)
+  {
+    throw runtime_error("Input/output node name not found in engine.");
+  }
 
   // load and preprocess image
   cv::Mat image = cv::imread(testConfig.imagePath, CV_LOAD_IMAGE_COLOR);
@@ -290,7 +293,7 @@ void test(const TestConfig &testConfig)
     cudaMalloc(&outputDevice, testConfig.NumOutputCategories() * sizeof(float));
   }
 
-  float *bindings[2];
+  void *bindings[2] = { nullptr, nullptr };
   bindings[inputBindingIndex] = inputDevice;
   bindings[outputBindingIndex] = outputDevice;
 
@@ -303,7 +306,7 @@ void test(const TestConfig &testConfig)
     if (testConfig.UseMappedMemory())
     {
       auto t0 = chrono::steady_clock::now();
-      context->execute(1, (void**)bindings);
+      context->execute(1, bindings);
       auto t1 = chrono::steady_clock::now();
       diff = t1 - t0;
     } 
@@ -311,7 +314,7 @@ void test(const TestConfig &testConfig)
     {
       auto t0 = chrono::steady_clock::now();
       cudaMemcpy(inputDevice, input, inputSize, cudaMemcpyHostToDevice);
-      context->execute(1, (void**)bindings);
+      context->execute(1, bindings);
       cudaMemcpy(output, outputDevice, testConfig.NumOutputCategories() * sizeof(float), cudaMemcpyDeviceToHost);
       auto t1 = chrono::steady_clock::now();
       diff = t1 - t0;
