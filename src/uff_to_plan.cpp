@@ -89,7 +89,7 @@ int main(int argc, char *argv[])
 
   /* serialize engine and write to file */
   ofstream planFile;
-  planFile.open(planFilename);
+  planFile.open(planFilename, ios::binary);
   IHostMemory *serializedEngine = engine->serialize();
   planFile.write((char *)serializedEngine->data(), serializedEngine->size());
   planFile.close(); 
