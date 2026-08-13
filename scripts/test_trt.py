@@ -40,4 +40,4 @@ if __name__ == '__main__':
             TEST_OUTPUT_PATH
         ]
         print("Running %s" % net_name)
-        subprocess.call([TEST_EXE_PATH] + args)
+        subprocess.check_call([TEST_EXE_PATH] + args)
