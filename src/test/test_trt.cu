@@ -251,7 +251,7 @@ size_t argmax(float * tensor, size_t numel)
 
 void test(const TestConfig &testConfig)
 {
-  ifstream planFile(testConfig.planPath);
+  ifstream planFile(testConfig.planPath, ios::binary);
   stringstream planBuffer;
   planBuffer << planFile.rdbuf();
   string plan = planBuffer.str();
