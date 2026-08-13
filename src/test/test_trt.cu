@@ -160,7 +160,7 @@ int main(int argc, char * argv[])
   if (argc != 15)
   {
     cout << TestConfig::UsageString() << endl;
-    return 0;
+    return 1;
   }
 
   TestConfig testConfig(argc, argv); 
