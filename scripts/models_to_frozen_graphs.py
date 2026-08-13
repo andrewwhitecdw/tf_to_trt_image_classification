@@ -39,7 +39,6 @@ if __name__ == '__main__':
         tf_config = tf.ConfigProto()
         tf_config.gpu_options.allow_growth = True
         with tf.Session(config=tf_config) as tf_sess:
-            tf_sess = tf.Session(config=tf_config)
             tf_input = tf.placeholder(
                 tf.float32, 
                 (
