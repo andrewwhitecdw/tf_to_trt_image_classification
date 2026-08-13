@@ -64,6 +64,12 @@ int main(int argc, char *argv[])
   string plan = planBuffer.str();
   IRuntime *runtime = createInferRuntime(gLogger);
   ICudaEngine *engine = runtime->deserializeCudaEngine((void*)plan.data(), plan.size(), nullptr);
+  if (engine == nullptr)
+  {
+    cout << "Failed to deserialize engine." << endl;
+    runtime->destroy();
+    return 1;
+  }
   IExecutionContext *context = engine->createExecutionContext();
   
   /* get the input / output dimensions */
