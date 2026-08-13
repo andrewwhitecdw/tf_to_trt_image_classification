@@ -51,7 +51,7 @@ int main(int argc, char *argv[])
 
   /* load the engine */
   cout << "Loading TensorRT engine from plan file..." << endl;
-  ifstream planFile(planFilename); 
+  ifstream planFile(planFilename, ios::binary);
 
   if (!planFile.is_open())
   {
