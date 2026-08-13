@@ -109,10 +109,11 @@ public:
 
   static int ToInteger(string value)
   {
+    istringstream iss(value);
     int valueInt;
-    stringstream ss;
-    ss << value;
-    ss >> valueInt;
+    if (!(iss >> valueInt) || !iss.eof()) {
+      throw runtime_error("Invalid integer value: " + value);
+    }
     return valueInt;
   }
 
