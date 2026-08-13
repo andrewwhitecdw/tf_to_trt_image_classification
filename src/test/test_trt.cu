@@ -341,8 +341,11 @@ void test(const TestConfig &testConfig)
     // << " " << testConfig.UseMappedMemory();
   outfile.close();
 
-  cudaFree(inputDevice);
-  cudaFree(outputDevice);
+  if (!testConfig.UseMappedMemory())
+  {
+    cudaFree(inputDevice);
+    cudaFree(outputDevice);
+  }
 
   cudaFreeHost(input);
   cudaFreeHost(output);
