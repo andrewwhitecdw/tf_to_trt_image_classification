@@ -6,7 +6,7 @@ model_urls=(
   http://download.tensorflow.org/models/inception_v2_2016_08_28.tar.gz 
   http://download.tensorflow.org/models/inception_v3_2016_08_28.tar.gz 
   http://download.tensorflow.org/models/inception_v4_2016_09_09.tar.gz 
-  http://download.tensorflow.org/models/inception_resnet_v2_2016_08_30.tar.gz 
+ 
   http://download.tensorflow.org/models/inception_resnet_v2_2016_08_30.tar.gz 
   http://download.tensorflow.org/models/vgg_16_2016_08_28.tar.gz 
   http://download.tensorflow.org/models/vgg_19_2016_08_28.tar.gz 
